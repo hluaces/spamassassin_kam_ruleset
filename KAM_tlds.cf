@@ -76,6 +76,7 @@ ifplugin Mail::SpamAssassin::Plugin::URIDNSBL
     util_rb_2tld soy.pe
     util_rb_2tld stackerbee.com
     util_rb_2tld tecchein.cam
+    util_rb_2tld tradewings.com
     util_rb_2tld trycloudflare.com
     util_rb_2tld vip6-vn.net
     util_rb_2tld webinargeek.com
@@ -113,6 +114,7 @@ ifplugin Mail::SpamAssassin::Plugin::URIDNSBL
     util_rb_3tld us-iad-10.linodeobjects.com
     util_rb_3tld us-iad-11.linodeobjects.com
     util_rb_3tld us-iad-12.linodeobjects.com
+    util_rb_3tld ustm.ac.mz
     util_rb_3tld 0.azurestaticapps.net
     util_rb_3tld 1.azurestaticapps.net
     util_rb_3tld 2.azurestaticapps.net

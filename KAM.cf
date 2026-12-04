@@ -157,7 +157,7 @@ tflags		__KAM_REFI4	nosubject
 
 body		__KAM_REFI5	/([\d,]{5,6}|\d{2}\s*%) savings|principal \d+% less|\d+\.\d+%.fixed|refi.calculator|lowered.requirements/is
 
-body            __KAM_REFI6     /((?:reduce your monthly payment|save you) (between )?\d{2}\s*%|save yourself hundreds of dollars|great rate available|completely unsecured|instantly connect with\s+lenders|get you back on the right financial|get report today|protect against identity|know your credit score|crazy payments)|u.?s.? homeowners|drop.your.rate|in.your.pocket|our.records|apply.for.your/is
+body            __KAM_REFI6     /((?:reduce your monthly payment|save you) (between )?\d{2}\s*%|save yourself hundreds of dollars|great rate available|completely unsecured|instantly connect with\s+lenders|get you back on the right financial|get report today|protect against identity|know your credit score|crazy payments)|u.?s.? homeowners|drop.your.rate|in.your.pocket|\bour.records\b|apply.for.your/is
 
 body		__KAM_REFI7	/(?:loan product|equity cash|house.payment|home.payment|no up front fees|seasoned equity|pay off high rate cards|ARM Program|credit is less than perfect|credit (score )?will not disqualify|plastic money|charge card balances|we offer out loans|floating loan scheme|unsecured guaranteed|President.?s new program|Home Affordable Refinance Program)|save $?[\d\.]+ per (year|month)|low.rate|harp.?2|rates.like.th(is|ese)/is
 header          __KAM_REFI8     From =~ /great loan|mortgage|financ|Delta|Rate\.?market|credit score|free.?score|harp|mtge|foreclosure|VA loan|lower.my.(bills|debt|mortgage|rate)|refi.(alert|advantage|quote|calc|rate)|obama|lendingtree|(house|home).?payment|home.?payment|lower.rate|\d+\.\d+%|saving|d.r.ct.l.f.|helpline/i
@@ -6886,7 +6886,7 @@ if (version >= 3.004003)
       endif
       describe   PCCC_HASHBL_FREEMAIL    Message contains freemail address in reply-to found on PCCC HashBL (https://raptor.pccc.com/RBL)
       tflags     PCCC_HASHBL_FREEMAIL    net
-      score      PCCC_HASHBL_FREEMAIL    6.0
+      score      PCCC_HASHBL_FREEMAIL    10.0
       priority   PCCC_HASHBL_FREEMAIL    -100
     endif
 
@@ -9640,11 +9640,15 @@ ifplugin Mail::SpamAssassin::Plugin::ReplaceTags
   replace_rules   __GB_BADYANDEXURIS	
   uri             __GB_BADYANDEXURIS	/https?:\/\/storage\.yandexcloud\.net\/<BADYANDEXURIS>\:(?:\/|\?|\b|$)/i
 
-  replace_tag     BADCLOUDFAREST        (?:site\-1795608703559\.29cf750177d83166b76177907d096b1e)
+  replace_tag     BADCLOUDFAREST        (?:site\-1795608703559\.29cf750177d83166b76177907d096b1e|site-1796286231328\.29cf750177d83166b76177907d096b1e)
   replace_rules   __GB_BADCLOUDFST
   uri             __GB_BADCLOUDFST      /https?:\/\/<BADCLOUDFAREST>\.r2\.cloudflarestorage\.com/i
 
-  meta		KAM_BADDOMAINURI	(__KAM_BADCALENDLY + __KAM_BADIG + __KAM_BADYT + __KAM_BADVIMEO + __KAM_BADMEDIUM + __KAM_BADFIVERR + __KAM_BADGSITES + __KAM_BADDYNAMICS + __KAM_BADTELEGRAMURIS + __KAM_BADSKYPEURIS + __KAM_BADWHATSAPPURIS + __KAM_BADFLOWCODEURIS + __KAM_BADBOXURIS + __KAM_BADHUBSPOTURIS + __KAM_BADLOOKERURIS + __KAM_BADYESWAREURIS + __KAM_BADXURIS + __KAM_BADLINKEDINURIS + __KAM_BADREBRANDLYURIS + __KAM_BADNOWMEDIAURIS + __KAM_BADSALESLOFTURIS + __GB_BADCPANELSITE + __KAM_BADCOGNITOFORMURIS + __GB_BADZOHOPUBLIC + __GB_BADSHARE_GOOGLE + __GB_BADVULTROBJ + __GB_BADAZUREURIS + __GB_BADCONTABOURIS + __GB_BADYANDEXURIS + __GB_BADCLOUDFST >= 1)
+  replace_tag     BADETSYURIS           (?:paulallensales)
+  replace_rules   __GB_BADETSY
+  uri             __GB_BADETSY          /https?:\/\/(?:www\.)?etsy\.com\/shop\/<BADETSYURIS>\:(?:\/|\?|\b|$)/i
+
+  meta		KAM_BADDOMAINURI	(__KAM_BADCALENDLY + __KAM_BADIG + __KAM_BADYT + __KAM_BADVIMEO + __KAM_BADMEDIUM + __KAM_BADFIVERR + __KAM_BADGSITES + __KAM_BADDYNAMICS + __KAM_BADTELEGRAMURIS + __KAM_BADSKYPEURIS + __KAM_BADWHATSAPPURIS + __KAM_BADFLOWCODEURIS + __KAM_BADBOXURIS + __KAM_BADHUBSPOTURIS + __KAM_BADLOOKERURIS + __KAM_BADYESWAREURIS + __KAM_BADXURIS + __KAM_BADLINKEDINURIS + __KAM_BADREBRANDLYURIS + __KAM_BADNOWMEDIAURIS + __KAM_BADSALESLOFTURIS + __GB_BADCPANELSITE + __KAM_BADCOGNITOFORMURIS + __GB_BADZOHOPUBLIC + __GB_BADSHARE_GOOGLE + __GB_BADVULTROBJ + __GB_BADAZUREURIS + __GB_BADCONTABOURIS + __GB_BADYANDEXURIS + __GB_BADCLOUDFST + __GB_BADETSY >= 1)
   describe	KAM_BADDOMAINURI	Blocked domain/uri combo
   score		KAM_BADDOMAINURI	9.0
 endif
@@ -10274,7 +10278,7 @@ score		KAM_DISPATCH		4.0
 
 # DEAD PIANO
   #DAYED
-body		__KAM_PIANO1		/(dead|late) (spouse|husband)/i
+body		__KAM_PIANO1		/(dead|late) (spouse|husband|father)/i
   #PIANO
 body		__KAM_PIANO2		/(Yamaha|grand) piano|baby grand/i
   #COST
@@ -10852,13 +10856,13 @@ score           KAM_INVOICE_OBFU_LOW    4.5
 #FUNDING SPAM
 ifplugin Mail::SpamAssassin::Plugin::RaptorOnly
   header	__KAM_FUNDING1		From:addr =~ /\.(co|de)>?$/i
-  header	__KAM_FUNDING2		Subject =~ /cushion|bridge.?line|heloc|funding|capital|investor/i
-  body		__KAM_FUNDING3		/(providing|working|institutional) capital|business HELOC|line of credit|strategic investment/i
+  header	__KAM_FUNDING2		Subject =~ /cushion|bridge.?line|heloc|funding|capital|investor|loan|lender/i
+  body		__KAM_FUNDING3		/(providing|working|institutional) capital|business HELOC|line of credit|(private|strategic) investment|loan options|business financing/i
   tflags	__KAM_FUNDING3		nosubject
   
   meta		KAM_FUNDING		( __KAM_FUNDING1 + __KAM_FUNDING2 + __KAM_FUNDING3 >= 2 ) && (KAM_RAPTOR_NEW >= 1 )
   describe	KAM_FUNDING		Funding Spams
-  score		KAM_FUNDING		4.5
+  score		KAM_FUNDING		5.5
 endif
 
 
