@@ -2981,7 +2981,7 @@ ifplugin Mail::SpamAssassin::Plugin::ReplaceTags
   meta          __GB_NN_ASHARP  ( __GB_EN_ASHARP && DKIM_VALID_AU && SPF_PASS && DMARC_PASS )
   header        __GB_EN_OCCUSC  EnvelopeFrom =~ /\@occuscreen\.com/
   meta          __GB_NN_OCCUSC  ( __GB_EN_OCCUSC && DKIM_VALID_AU && SPF_PASS && DMARC_PASS )
-  header        __GB_EN_WPENG   EnvelopeFrom =~ /\@wpengine\.com/
+  header        __GB_EN_WPENG   EnvelopeFrom =~ /\@(?:email\.)?wpengine\.com/
   meta          __GB_NN_WPENG   ( __GB_EN_WPENG && DKIM_VALID_AU && SPF_PASS && DMARC_PASS )
   header        __GB_EN_BUYFOR  EnvelopeFrom =~ /\@buyforme\.amazon/
   meta          __GB_NN_BUYFOR  ( __GB_EN_BUYFOR && DKIM_VALID_AU && SPF_PASS && DMARC_PASS )
