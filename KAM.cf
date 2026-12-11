@@ -9463,6 +9463,9 @@ score		GB_SUBJ25		0.25
 #Score adjustment for unwanted languages
 ifplugin Mail::SpamAssassin::Plugin::RaptorOnly
   score 	UNWANTED_LANGUAGE_BODY 	4.1
+  meta          UNWANTED_LANGUAGE_NEW   ( UNWANTED_LANGUAGE_BODY && KAM_RAPTOR_NEW )
+  describe      UNWANTED_LANGUAGE_NEW   [New] email written in an unwanted language
+  score         UNWANTED_LANGUAGE_NEW   2.0
   # not needed since check_language() verifies only the body of the email now
   # meta		UNWANTED_LB_EXTRACT_CO  ( UNWANTED_LANGUAGE_BODY && EXTRACTTEXT )
   # describe	UNWANTED_LB_EXTRACT_CO  Compensate unwanted language rule score when data are extracted from images 
