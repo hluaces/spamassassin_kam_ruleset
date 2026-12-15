@@ -30,6 +30,8 @@ if (version >= 4.000000)
       url_redirector linkprotect.cudasvc.com/url
       url_redirector_get securelinks.cloud-security.net/v
       url_redirector .tradewing.com/ls/click
+      url_redirector ddlinks.digibiex.com/c
+      url_redirector_get servermail2.com/campaigns
     endif
     url_redirector .cc.rs6.net
     url_redirector .exactag.com
