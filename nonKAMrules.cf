@@ -345,7 +345,7 @@ score           ENA_SUBJ_LONG_WORD      0.75
 
 header          ENA_SUBJ_ODD_CASE       Subject =~ /(?:[[:lower:]][[:upper:]].{0,15}){3}/
 describe        ENA_SUBJ_ODD_CASE       Subject has odd case
-score           ENA_SUBJ_ODD_CASE       1.2
+score           ENA_SUBJ_ODD_CASE       0.5
 
 
 # David Jones <djones@ena.com>, SA users list, 2 Oct 2017
