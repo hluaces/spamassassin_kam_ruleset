@@ -10893,4 +10893,12 @@ meta		KAM_RIVERSIDE_STUDIO		( __KAM_RIVERSIDE_STUDIO1 + KAM_BODY_URIBL_PCCC >= 2
 describe	KAM_RIVERSIDE_STUDIO		Allowing Riverside Studio Links
 score		KAM_RIVERSIDE_STUDIO		-9.0
 
+#ALTDOMAIN
+header		__KAM_ALT_DOMAIN1		From:addr =~ /\@(try|get)/i
+uri		__KAM_ALT_DOMAIN2		/https?:\/\/[^\.]*\.?(try|get)/i
+
+meta		KAM_ALT_DOMAIN			( __KAM_ALT_DOMAIN1 + __KAM_ALT_DOMAIN2 >= 1 )
+describe	KAM_ALT_DOMAIN			Potential alternative domain
+score		KAM_ALT_DOMAIN			1.0
+
 #EOF
