@@ -6483,6 +6483,10 @@ ifplugin Mail::SpamAssassin::Plugin::RaptorOnly
   header	GB_RAPTOR_ZEROSVG	X-Raptor-ZeroDay =~ /svg/i
   describe	GB_RAPTOR_ZEROSVG	Raptor identified a dangerous, possible zero day SVG attachment
   score		GB_RAPTOR_ZEROSVG	1.0
+
+  header	GB_OBFU_ATTACHMENT	X-Raptor-ZeroDay =~ /attachment/i
+  describe	GB_OBFU_ATTACHMENT	Attachment content does not match its file name
+  score		GB_OBFU_ATTACHMENT	0.5
 endif
 
 #BAD INVOICE SCAMS
@@ -9467,7 +9471,7 @@ score		GB_SUBJ25		0.25
 
 #Score adjustment for unwanted languages
 ifplugin Mail::SpamAssassin::Plugin::RaptorOnly
-  score 	UNWANTED_LANGUAGE_BODY 	4.1
+  score 	UNWANTED_LANGUAGE_BODY 	6.5
   meta          UNWANTED_LANGUAGE_NEW   ( UNWANTED_LANGUAGE_BODY && KAM_RAPTOR_NEW )
   describe      UNWANTED_LANGUAGE_NEW   [New] email written in an unwanted language
   score         UNWANTED_LANGUAGE_NEW   2.0
